@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<main class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>Real or rendered?</h1>
+      <p class="lead">Choose a picture. The detector shrinks it to 32 by 32 pixels, then says if it looks like a real photo or an AI-made one.</p>
+      {% if message %}<p class="message" role="alert">{{ message }}</p>{% endif %}
+      <form action="{{ url_for('check_page') }}" method="post" enctype="multipart/form-data">
+        <label class="pick" for="picture">
+          <span id="pick-text">Choose a picture</span>
+          <input id="picture" name="picture" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <button id="go" type="submit">Check picture</button>
+      </form>
+      <p class="hint">JPG, PNG or WebP, up to {{ max_mb }} MB.</p>
+    </div>
+    <figure class="stage">
+      <div class="frame" id="drop">
+        <img id="photo" alt="" hidden>
+        <canvas id="small" width="32" height="32" aria-hidden="true"></canvas>
+      </div>
+      <figcaption id="caption">32 by 32 squares is all the detector gets to look at.</figcaption>
+    </figure>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='preview.js') }}"></script>
+{% endblock %}

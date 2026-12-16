@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Real or rendered?{% endblock %}</title>
+  <meta name="description" content="A student project that guesses if a picture is a real photo or AI-made.">
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% block main %}{% endblock %}
+  <footer class="about">
+    <div class="wrap">
+      <h2>What this is for</h2>
+      <div class="about-text">
+        <p>This is a student project that shows how a neural network tells real photos from AI-made ones. It learned from {{ "{:,}".format(config.train_images) }} tiny CIFAKE pictures and got {{ "%.1f"|format(config.fresh.accuracy * 100) }}% of {{ "{:,}".format(config.fresh.images) }} other CIFAKE pictures right.</p>
+        <p>All the AI pictures it learned from came from one generator, Stable Diffusion 1.4. Pictures from newer tools, edited photos and screenshots can fool it, even when the confidence is high. Do not use it as proof, and never to accuse anyone.</p>
+        <p>Your picture is not saved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

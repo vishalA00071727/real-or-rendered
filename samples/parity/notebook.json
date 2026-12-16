@@ -1,0 +1,26 @@
+[
+  {
+    "file": "fake.png",
+    "true_label": "FAKE",
+    "probabilities": {
+      "FAKE": 0.9764990981333977,
+      "REAL": 0.023500901866602364
+    }
+  },
+  {
+    "file": "real.png",
+    "true_label": "REAL",
+    "probabilities": {
+      "FAKE": 0.023520231780962974,
+      "REAL": 0.976479768219037
+    }
+  },
+  {
+    "file": "undecided.png",
+    "true_label": "FAKE",
+    "probabilities": {
+      "FAKE": 0.5035745414064839,
+      "REAL": 0.4964254585935162
+    }
+  }
+]

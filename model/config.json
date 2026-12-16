@@ -1,0 +1,62 @@
+{
+  "trained_on_size": 32,
+  "input_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "confidence_limit": 0.85,
+  "train_images": 20000,
+  "epochs": 4,
+  "best_epoch": 4,
+  "tuning": {
+    "images": 3000,
+    "accuracy": 0.9813333333333333,
+    "macro_f1": 0.9813285534430147
+  },
+  "fresh": {
+    "images": 12000,
+    "accuracy": 0.98025,
+    "macro_f1": 0.9802481223371297
+  },
+  "limit_check": [
+    {
+      "Group": "tuning",
+      "App says": "verdict given",
+      "Pictures": 2894,
+      "Share": 0.965,
+      "Right": 2869,
+      "Accuracy": 0.9914
+    },
+    {
+      "Group": "tuning",
+      "App says": "too close to call",
+      "Pictures": 106,
+      "Share": 0.035,
+      "Right": 75,
+      "Accuracy": 0.7075
+    },
+    {
+      "Group": "fresh",
+      "App says": "verdict given",
+      "Pictures": 11551,
+      "Share": 0.963,
+      "Right": 11465,
+      "Accuracy": 0.9926
+    },
+    {
+      "Group": "fresh",
+      "App says": "too close to call",
+      "Pictures": 449,
+      "Share": 0.037,
+      "Right": 298,
+      "Accuracy": 0.6637
+    }
+  ]
+}

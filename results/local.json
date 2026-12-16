@@ -1,0 +1,210 @@
+{
+  "parity": [
+    {
+      "file": "fake.png",
+      "true_label": "FAKE",
+      "notebook": {
+        "FAKE": 0.9764990981333977,
+        "REAL": 0.023500901866602364
+      },
+      "app": {
+        "FAKE": 0.9764967918384573,
+        "REAL": 0.023503208161542645
+      },
+      "largest_gap": 2.306294940468412e-06,
+      "seconds": 2.900239700000384,
+      "pass": true
+    },
+    {
+      "file": "real.png",
+      "true_label": "REAL",
+      "notebook": {
+        "FAKE": 0.023520231780962974,
+        "REAL": 0.976479768219037
+      },
+      "app": {
+        "FAKE": 0.02352367080783627,
+        "REAL": 0.9764763291921637
+      },
+      "largest_gap": 3.439026873386375e-06,
+      "seconds": 0.04761759999382775,
+      "pass": true
+    },
+    {
+      "file": "undecided.png",
+      "true_label": "FAKE",
+      "notebook": {
+        "FAKE": 0.5035745414064839,
+        "REAL": 0.4964254585935162
+      },
+      "app": {
+        "FAKE": 0.5033027868892787,
+        "REAL": 0.4966972131107214
+      },
+      "largest_gap": 0.00027175451720529153,
+      "seconds": 0.05069819999334868,
+      "pass": true
+    }
+  ],
+  "unseen": [
+    {
+      "file": "ai_bear.png",
+      "size": [
+        512,
+        512
+      ],
+      "true_label": "FAKE",
+      "label": "FAKE",
+      "verdict": "FAKE",
+      "confidence": 0.9706552848756868,
+      "correct": true,
+      "without_shrinking": {
+        "label": "FAKE",
+        "confidence": 0.9851467298516959
+      }
+    },
+    {
+      "file": "ai_city.png",
+      "size": [
+        1024,
+        512
+      ],
+      "true_label": "FAKE",
+      "label": "REAL",
+      "verdict": "REAL",
+      "confidence": 0.9743053366303248,
+      "correct": false,
+      "without_shrinking": {
+        "label": "REAL",
+        "confidence": 0.5991868343595237
+      }
+    },
+    {
+      "file": "ai_duck.jpg",
+      "size": [
+        1575,
+        1100
+      ],
+      "true_label": "FAKE",
+      "label": "FAKE",
+      "verdict": "FAKE",
+      "confidence": 0.8663899301909163,
+      "correct": true,
+      "without_shrinking": {
+        "label": "FAKE",
+        "confidence": 0.8735870564675968
+      }
+    },
+    {
+      "file": "real_cat.png",
+      "size": [
+        451,
+        300
+      ],
+      "true_label": "REAL",
+      "label": "FAKE",
+      "verdict": "UNSURE",
+      "confidence": 0.6267259042168492,
+      "correct": false,
+      "without_shrinking": {
+        "label": "FAKE",
+        "confidence": 0.871944765480451
+      }
+    },
+    {
+      "file": "real_flower.jpg",
+      "size": [
+        640,
+        427
+      ],
+      "true_label": "REAL",
+      "label": "REAL",
+      "verdict": "REAL",
+      "confidence": 0.8879535952628335,
+      "correct": true,
+      "without_shrinking": {
+        "label": "FAKE",
+        "confidence": 0.7923664297898694
+      }
+    },
+    {
+      "file": "real_pagoda.jpg",
+      "size": [
+        640,
+        427
+      ],
+      "true_label": "REAL",
+      "label": "REAL",
+      "verdict": "UNSURE",
+      "confidence": 0.6604792682021452,
+      "correct": true,
+      "without_shrinking": {
+        "label": "FAKE",
+        "confidence": 0.9189131075196368
+      }
+    }
+  ],
+  "invalid": {
+    "cases": [
+      {
+        "input": "No file chosen",
+        "status": 400,
+        "message": "No picture was chosen. Choose one first.",
+        "pass": true
+      },
+      {
+        "input": "Text file",
+        "status": 400,
+        "message": "That file is not a picture the app can read. Use a JPG, PNG or WebP file.",
+        "pass": true
+      },
+      {
+        "input": "Text file renamed to .jpg",
+        "status": 400,
+        "message": "That file is not a picture the app can read. Use a JPG, PNG or WebP file.",
+        "pass": true
+      },
+      {
+        "input": "Empty .png file",
+        "status": 400,
+        "message": "That file is empty. Choose another picture.",
+        "pass": true
+      },
+      {
+        "input": "First half of a JPG",
+        "status": 400,
+        "message": "That file is not a picture the app can read. Use a JPG, PNG or WebP file.",
+        "pass": true
+      },
+      {
+        "input": "GIF picture",
+        "status": 400,
+        "message": "That file is not a picture the app can read. Use a JPG, PNG or WebP file.",
+        "pass": true
+      },
+      {
+        "input": "Picture of 16 x 16 pixels",
+        "status": 400,
+        "message": "That picture is 16 x 16 pixels. Each side needs at least 32.",
+        "pass": true
+      },
+      {
+        "input": "File over 10 MB",
+        "status": 413,
+        "message": "That file is over 10 MB. Choose a smaller one.",
+        "pass": true
+      }
+    ],
+    "still_works": true
+  },
+  "timing": {
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "system": "Windows 11",
+    "python": "3.14.0",
+    "runs": 30,
+    "model_median_ms": 42.673999996623024,
+    "model_slowest_ms": 46.85379999864381,
+    "request_median_ms": 46.06295000121463,
+    "request_slowest_ms": 50.83579999336507
+  }
+}

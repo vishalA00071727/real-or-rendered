@@ -1,0 +1,64 @@
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/pixelify-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #231942;
+  --ink-soft: #5b5276;
+  --marigold: #ffb627;
+  --paper: #ffffff;
+  --mist: #f1eff7;
+  --real: #12664f;
+  --ai: #b5179e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+h1 { font: 600 clamp(3rem, 7.5vw, 5.5rem)/0.95 "Pixelify Sans", system-ui, sans-serif; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.0625rem; font-weight: 700; margin: 0; }
+p { margin: 0; }
+.lead { font-size: 1.25rem; line-height: 1.45; max-width: 34ch; margin-top: 1.25rem; }
+.hint { font-size: 0.9375rem; margin-top: 0.875rem; max-width: 46ch; }
+figure { margin: 0; }
+figcaption { font-size: 0.9375rem; margin-top: 0.625rem; }
+:focus-visible, .pick:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Start page */
+.hero { background: var(--marigold); flex: 1; padding: clamp(2rem, 6vw, 4.5rem) 0; }
+.split { display: grid; grid-template-columns: 1fr minmax(0, 24rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.pick, button, .button { font: 600 1.0625rem/1.2 "Instrument Sans", system-ui, sans-serif; padding: 0.875rem 1.25rem; border: 2px solid var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
+.pick { background: var(--paper); position: relative; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+button, .button { background: var(--ink); color: #fff; }
+button:hover, .button:hover { background: #3a2c68; border-color: #3a2c68; }
+.message { margin-top: 1.5rem; background: var(--paper); border-left: 0.5rem solid var(--ai); padding: 0.875rem 1rem; font-weight: 600; max-width: 34rem; }
+.frame { position: relative; aspect-ratio: 1; background: var(--ink); overflow: hidden; }
+.frame.over { outline: 4px solid var(--paper); }
+.frame canvas, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame canvas, .pixels { image-rendering: pixelated; }
+.frame.loaded canvas { clip-path: inset(0 0 0 50%); }
+
+/* Result page */
+.bar { background: var(--marigold); padding: 0.875rem 0; }
+.bar a { font: 600 1.375rem/1 "Pixelify Sans", system-ui, sans-serif; color: var(--ink); text-decoration: none; }
+.result { flex: 1; padding: clamp(2rem, 5vw, 3.5rem) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.result h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); }
+.real h1 { color: var(--real); }
+.fake h1 { color: var(--ai); }
+.scale { margin-top: 2.25rem; }
+.track { position: relative; height: 1.5rem; background: linear-gradient(90deg, var(--ai) var(--low), #d9d5e6 var(--low) var(--high), var(--real) var(--high)); }
+.marker { position: absolute; top: -0.5rem; bottom: -0.5rem; width: 0.5rem; margin-left: -0.25rem; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
+.ends { display: flex; justify-content: space-between; margin-top: 0.875rem; }
+.result .button { margin-top: 2rem; }
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.views img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--mist); }
+
+/* Statement on every page */
+.about { background: var(--mist); padding: 2rem 0 2.25rem; }
+.about .wrap { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem 2rem; }
+.about-text { font-size: 0.9375rem; max-width: 70ch; display: grid; gap: 0.625rem; }
+
+@media (max-width: 50rem) {
+  .split, .result, .about .wrap { grid-template-columns: 1fr; }
+  .stage { max-width: 22rem; }
+}

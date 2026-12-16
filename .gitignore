@@ -1,0 +1,7 @@
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+work/
+samples/unseen/*
+!samples/unseen/README.md

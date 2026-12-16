@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ headline }} | Real or rendered?{% endblock %}
+{% set real = result.probabilities.REAL * 100 %}
+{% set limit = config.confidence_limit * 100 %}
+{% block main %}
+<header class="bar"><div class="wrap"><a href="{{ url_for('home') }}">Real or rendered?</a></div></header>
+<main class="wrap result {{ result.verdict|lower }}">
+  <section>
+    <h1>{{ headline }}</h1>
+    {% if result.verdict == "UNSURE" %}
+    <p class="lead">The detector leans towards {{ "a real photo" if result.label == "REAL" else "an AI-made picture" }} with {{ "%.1f"|format(result.confidence * 100) }}% confidence. It needs {{ "%.0f"|format(limit) }}% to give a verdict.</p>
+    {% else %}
+    <p class="lead">{{ "%.1f"|format(result.confidence * 100) }}% confidence that this is {{ "a real photo" if result.label == "REAL" else "an AI-made picture" }}.</p>
+    {% endif %}
+    <div class="scale" role="img" aria-label="AI-made {{ '%.1f'|format(100 - real) }}%, real {{ '%.1f'|format(real) }}%">
+      <div class="track" style="--low: {{ 100 - limit }}%; --high: {{ limit }}%">
+        <span class="marker" style="left: {{ '%.2f'|format(real) }}%"></span>
+      </div>
+      <div class="ends"><span>AI-made <b>{{ "%.1f"|format(100 - real) }}%</b></span><span>Real <b>{{ "%.1f"|format(real) }}%</b></span></div>
+    </div>
+    <p class="hint">Between the two colours the detector is not sure enough to give a verdict.</p>
+    <a class="button" href="{{ url_for('home') }}">Check another picture</a>
+  </section>
+  <section class="views">
+    <figure>
+      <img src="{{ preview }}" alt="Your picture">
+      <figcaption>Your picture</figcaption>
+    </figure>
+    <figure>
+      <img class="pixels" src="{{ small }}" alt="The same picture at 32 by 32 pixels">
+      <figcaption>What the detector saw</figcaption>
+    </figure>
+  </section>
+</main>
+{% endblock %}
