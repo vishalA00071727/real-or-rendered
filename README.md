@@ -2,6 +2,8 @@
 
 A Flask app that looks at a picture and says if it seems to be a real photo or an AI-made one. The model is a ConvNeXt-Tiny fine-tuned on CIFAKE. Deep Learning Applications, Milestone 3, Vishal Chovva (A00071727).
 
+**Live app:** https://real-or-rendered.onrender.com (free plan, so the first visit can be slow)
+
 ## Run it
 
 Windows, Python 3.11 or newer:
@@ -27,7 +29,7 @@ Put at least three pictures that are not from CIFAKE in `samples/unseen` (see th
 python tests/run_checks.py
 ```
 
-This checks that the app gives the same probabilities as the notebook, tries the new pictures, sends broken files, and measures the time for one prediction. To run the parity check on the live site, add `--url https://your-site.onrender.com`.
+This checks that the app gives the same probabilities as the notebook, tries the new pictures, sends broken files, and measures the time for one prediction. To run the parity check on the live site, add `--url https://real-or-rendered.onrender.com`.
 
 ## Results
 
