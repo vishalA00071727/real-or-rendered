@@ -1,4 +1,4 @@
-# Real or rendered?
+# Real or Ai?
 
 A Flask app that looks at a picture and says if it seems to be a real photo or an AI-made one. The model is a ConvNeXt-Tiny fine-tuned on CIFAKE. Deep Learning Applications, Milestone 3, Vishal Chovva (A00071727).
 
